@@ -276,8 +276,8 @@ export function MisoChatbot() {
   }
 
   return (
-    <div className="flex items-stretch justify-center p-3 sm:p-4">
-      <div className="w-full max-w-4xl flex min-h-[60vh] sm:min-h-[70vh] md:min-h-[72vh] lg:min-h-[74vh] xl:min-h-[76vh] max-h-[calc(100svh-9rem)] sm:max-h-[calc(100svh-10rem)] flex-col bg-card rounded-2xl shadow-sm overflow-hidden border">
+    <div className="flex items-stretch justify-center p-3 sm:p-4 pb-safe">
+      <div className="w-full max-w-4xl flex h-[calc(100svh-9rem)] sm:h-[calc(100svh-10rem)] min-h-[420px] flex-col bg-card rounded-2xl shadow-sm overflow-hidden border">
         {/* Header */}
         <header className="px-4 sm:px-6 py-4 sm:py-5 border-b">
           <div className="flex items-center justify-between gap-3">
@@ -458,7 +458,7 @@ export function MisoChatbot() {
         )}
 
         {/* Input Area */}
-        <div className="border-t border-gray-100 px-4 sm:px-6 py-3 sm:py-4 bg-white">
+        <div className="border-t border-gray-100 px-4 sm:px-6 py-3 sm:py-4 bg-white pb-safe">
           <div className="flex items-end gap-2.5 sm:gap-3">
             <div className="flex-1 relative">
               <textarea
