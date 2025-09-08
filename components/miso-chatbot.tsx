@@ -8,7 +8,6 @@ import { Send, Bot, User, Loader2, Paperclip, X, StopCircle, Sparkles } from "lu
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { MarkdownRenderer } from "./markdown-renderer"
-import { motion, AnimatePresence } from "framer-motion"
 
 interface Message {
   id: string
@@ -305,32 +304,21 @@ export function MisoChatbot() {
         {/* Messages Area */}
         <ScrollArea ref={scrollAreaRef} className="flex-1 min-h-0">
           <div className="px-4 sm:px-6 py-4 sm:py-6">
-            <AnimatePresence>
-              {messages.length === 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-center py-12 sm:py-20"
-                >
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-50 mx-auto mb-6 flex items-center justify-center">
-                    <Bot className="w-10 h-10 sm:w-12 sm:h-12 text-blue-600" />
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-medium mb-3">안녕하세요! 👋</h2>
-                  <p className="text-muted-foreground max-w-sm mx-auto">
-                    무엇을 도와드릴까요? 질문이나 요청사항을 자유롭게 말씀해주세요.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {messages.length === 0 && (
+              <div className="text-center py-12 sm:py-20">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-50 mx-auto mb-6 flex items-center justify-center">
+                  <Bot className="w-10 h-10 sm:w-12 sm:h-12 text-blue-600" />
+                </div>
+                <h2 className="text-xl sm:text-2xl font-medium mb-3">안녕하세요! 👋</h2>
+                <p className="text-muted-foreground max-w-sm mx-auto">
+                  무엇을 도와드릴까요? 질문이나 요청사항을 자유롭게 말씀해주세요.
+                </p>
+              </div>
+            )}
 
             {messages.map((message, index) => (
-              <motion.div
+              <div
                 key={message.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
                 className={cn(
                   "flex gap-4 mb-8",
                   message.role === "user" ? "justify-end" : "justify-start"
@@ -352,11 +340,8 @@ export function MisoChatbot() {
                   {message.images && message.images.length > 0 && (
                     <div className="flex flex-wrap gap-3">
                       {message.images.map((imgUrl, index) => (
-                        <motion.div
+                        <div
                           key={index}
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ duration: 0.2 }}
                           className="relative rounded-xl overflow-hidden shadow-md"
                         >
                           <Image
@@ -367,7 +352,7 @@ export function MisoChatbot() {
                             className="object-cover max-w-[42vw] sm:max-w-none"
                             unoptimized
                           />
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   )}
@@ -420,74 +405,57 @@ export function MisoChatbot() {
                     </div>
                   </div>
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
         </ScrollArea>
 
         {/* Error Message */}
-        <AnimatePresence>
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="mx-4 sm:mx-6 mb-3 sm:mb-4"
-            >
-              <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 flex items-center justify-between">
-                <p className="text-sm text-red-700">{error}</p>
-                <button
-                  onClick={() => setError(null)}
-                  className="text-red-400 hover:text-red-600"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {error && (
+          <div className="mx-4 sm:mx-6 mb-3 sm:mb-4">
+            <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 flex items-center justify-between">
+              <p className="text-sm text-red-700">{error}</p>
+              <button
+                onClick={() => setError(null)}
+                className="text-red-400 hover:text-red-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Attached Files Preview */}
-        <AnimatePresence>
-          {attachedFiles.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="px-4 sm:px-6 py-3 sm:py-4 border-t border-gray-100 bg-gray-50"
-            >
-              <div className="flex flex-wrap gap-2.5 sm:gap-3">
-                {attachedFiles.map(file => (
-                  <motion.div
-                    key={file.id}
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.8, opacity: 0 }}
-                    className="relative group"
-                  >
-                    <div className="relative rounded-xl overflow-hidden border-2 border-gray-200 group-hover:border-gray-300 transition-all shadow-sm">
-                      <Image 
-                        src={file.url} 
-                        alt={file.name}
-                        width={96}
-                        height={96}
-                        className="object-cover max-w-[30vw] sm:max-w-none"
-                        unoptimized
-                      />
-                      <button
-                        onClick={() => removeFile(file.id)}
-                        className="absolute top-2 right-2 bg-black/60 hover:bg-black/80 rounded-full p-1.5 transition-all opacity-0 group-hover:opacity-100"
-                        disabled={isLoading}
-                      >
-                        <X className="w-3 h-3 text-white" />
-                      </button>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {attachedFiles.length > 0 && (
+          <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-gray-100 bg-gray-50">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              {attachedFiles.map(file => (
+                <div
+                  key={file.id}
+                  className="relative group"
+                >
+                  <div className="relative rounded-xl overflow-hidden border-2 border-gray-200 group-hover:border-gray-300 transition-all shadow-sm">
+                    <Image 
+                      src={file.url} 
+                      alt={file.name}
+                      width={96}
+                      height={96}
+                      className="object-cover max-w-[30vw] sm:max-w-none"
+                      unoptimized
+                    />
+                    <button
+                      onClick={() => removeFile(file.id)}
+                      className="absolute top-2 right-2 bg-black/60 hover:bg-black/80 rounded-full p-1.5 transition-all opacity-0 group-hover:opacity-100"
+                      disabled={isLoading}
+                    >
+                      <X className="w-3 h-3 text-white" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Input Area */}
         <div className="border-t border-gray-100 px-4 sm:px-6 py-3 sm:py-4 bg-white">

@@ -17,6 +17,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className="h-full">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </head>
       <body className={`min-h-[100svh] h-full font-sans ${GeistSans.variable} ${GeistMono.variable} flex flex-col bg-background text-foreground`}>
         <header className="sticky top-0 z-20 border-b bg-card/70 backdrop-blur supports-[backdrop-filter]:bg-card/60">
           <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
